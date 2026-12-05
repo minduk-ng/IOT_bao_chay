@@ -132,19 +132,20 @@ void applyActuatorsAndLeds(unsigned long now) {
     slowBlinkPhase = !slowBlinkPhase;
   }
 
-  digitalWrite(LED_GREEN_PIN, st.ledGreen ? HIGH : LOW);
-
-  if (st.ledYellowSolid) {
-    digitalWrite(LED_YELLOW_PIN, HIGH);
-  } else if (st.ledYellowSlowBlink) {
-    digitalWrite(LED_YELLOW_PIN, slowBlinkPhase ? HIGH : LOW);
+  if (st.ledGreen) {
+    digitalWrite(LED_GREEN_PIN, HIGH);
+  } else if (st.ledGreenSlowBlink) {
+    digitalWrite(LED_GREEN_PIN, slowBlinkPhase ? HIGH : LOW);
   } else {
-    digitalWrite(LED_YELLOW_PIN, LOW);
+    digitalWrite(LED_GREEN_PIN, LOW);
   }
 
   if (st.ledRedFastBlink) {
     digitalWrite(LED_RED_PIN, fastBlinkPhase ? HIGH : LOW);
     digitalWrite(LED_ONBOARD_PIN, fastBlinkPhase ? HIGH : LOW);
+  } else if (st.ledRedSlowBlink) {
+    digitalWrite(LED_RED_PIN, slowBlinkPhase ? HIGH : LOW);
+    digitalWrite(LED_ONBOARD_PIN, slowBlinkPhase ? HIGH : LOW);
   } else {
     digitalWrite(LED_RED_PIN, LOW);
     digitalWrite(LED_ONBOARD_PIN, mqttClient.connected() ? HIGH : LOW);
@@ -298,14 +299,12 @@ void setup() {
   pinMode(RELAY_FAN_PIN, OUTPUT);
   pinMode(BUZZER_PIN, OUTPUT);
   pinMode(LED_GREEN_PIN, OUTPUT);
-  pinMode(LED_YELLOW_PIN, OUTPUT);
   pinMode(LED_RED_PIN, OUTPUT);
   pinMode(LED_ONBOARD_PIN, OUTPUT);
 
   digitalWrite(RELAY_FAN_PIN, RELAY_OFF);
   digitalWrite(BUZZER_PIN, BUZZER_OFF);
   digitalWrite(LED_GREEN_PIN, LOW);
-  digitalWrite(LED_YELLOW_PIN, LOW);
   digitalWrite(LED_RED_PIN, LOW);
   digitalWrite(LED_ONBOARD_PIN, LOW);
 
@@ -329,11 +328,11 @@ void setup() {
   Serial.print("[KHỞI ĐỘNG] Đang sấy MQ-2 & dò Wi-Fi (10s): ");
   for (int i = 10; i > 0; i--) {
     Serial.printf("%d... ", i);
-    digitalWrite(LED_YELLOW_PIN, !digitalRead(LED_YELLOW_PIN));
+    digitalWrite(LED_GREEN_PIN, !digitalRead(LED_GREEN_PIN));
     mq2Filter.add(analogRead(MQ2_PIN));
     delay(1000);
   }
-  digitalWrite(LED_YELLOW_PIN, LOW);
+  digitalWrite(LED_GREEN_PIN, LOW);
 
   // Đọc toàn bộ cảm biến lần đầu trước khi vào loop() và kết nối MQTT
   readAndEvaluateSensors();

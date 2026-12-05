@@ -22,10 +22,9 @@
 #define BUZZER_ON       HIGH
 #define BUZZER_OFF      LOW
 
-// 3 Đèn LED hiển thị trạng thái (mắc qua điện trở 220-330 Ohm về GND)
-#define LED_GREEN_PIN   16    // Xanh: An toàn (AUTO)
-#define LED_YELLOW_PIN  17    // Vàng: Nghi ngờ (nháy chậm) hoặc Thủ công (sáng đều)
-#define LED_RED_PIN     25    // Đỏ: Báo cháy / SOS (nháy nhanh)
+// 2 Đèn LED hiển thị trạng thái (mắc qua điện trở 220-330 Ohm về GND)
+#define LED_GREEN_PIN   16    // Xanh: Sáng đứng (An toàn AUTO) | Nháy chậm (MANUAL)
+#define LED_RED_PIN     25    // Đỏ: Nháy chậm (Nghi ngờ Mức 1) | Nháy nhanh (Báo cháy/SOS)
 #define LED_ONBOARD_PIN 2     // LED xanh có sẵn trên bo ESP32 (phản chiếu trạng thái Wi-Fi/Alarm)
 
 // Nút nhấn nhả 4 chân (dùng INPUT_PULLUP nội bộ, nối 2 chân chéo góc về GND)

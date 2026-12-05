@@ -12,8 +12,8 @@ Hệ thống giám sát cháy nổ đa cảm biến (**Khói/Gas – Nhiệt đ�
   * **DHT11 (Digital):** Đo nhiệt độ & độ ẩm môi trường, có cơ chế Fail-safe khi cảm biến trả về `NaN`.
   * **KY-026 (Flame Sensor):** Phát hiện tia lửa hồng ngoại trực tiếp (760–1100 nm) ngay cả khi không có khí gas.
 * **Chế độ `AUTO` phân tầng 2 mức độ:**
-  * **Mức 1 (`NGHI NGỜ`):** Khí gas nhẹ hoặc chỉ nhiệt độ tăng $\rightarrow$ Tự động bật **Quạt hút thông gió** sớm + **LED Vàng** nháy chậm + cảnh báo trên Web.
-  * **Mức 2 (`BÁO CHÁY`):** Phát hiện ngọn lửa, hoặc nồng độ gas/khói vượt ngưỡng cao, hoặc từ 2 cảm biến cùng vượt ngưỡng $\rightarrow$ **Còi hú + LED Đỏ nháy nhanh + Quạt chạy** + cảnh báo nổi bật trên Web.
+  * **Mức 1 (`NGHI NGỜ`):** Khí gas nhẹ hoặc chỉ nhiệt độ tăng $\rightarrow$ Tự động bật **Relay xử lý** sớm + **LED Đỏ** nháy chậm + cảnh báo trên Web.
+  * **Mức 2 (`BÁO CHÁY`):** Phát hiện ngọn lửa, hoặc nồng độ gas/khói vượt ngưỡng cao, hoặc từ 2 cảm biến cùng vượt ngưỡng $\rightarrow$ **Còi hú + LED Đỏ nháy nhanh + Relay bật** + cảnh báo nổi bật trên Web.
 * **Nút nhấn khẩn cấp tại chỗ & Điều khiển qua Web:**
   * **Nút Đỏ (`SOS`):** Bật/tắt chế độ **Báo cháy khẩn cấp** ngay lập tức dù ở bất kỳ trạng thái nào.
   * **Chế độ `MANUAL` & `MUTE` trên Web Dashboard:** Tắt còi khẩn cấp (vẫn giữ Relay và Đèn hoạt động) hoặc chuyển sang `MANUAL` để chủ động bật/tắt Relay xử lý và Còi từ xa.
@@ -30,7 +30,7 @@ Hệ thống giám sát cháy nổ đa cảm biến (**Khói/Gas – Nhiệt đ�
 [MQ-2 + DHT11 + KY-026 (4 chân)] + [Nút Đỏ SOS]
                │
                ▼
-       [ESP32 DevKit V1] ──► [Còi Buzzer, Relay 5V, 3 LED]
+       [ESP32 DevKit V1] ──► [Còi Buzzer, Relay 5V, 2 LED (Xanh/Đỏ)]
                │
                ▼ (Wi-Fi 2.4GHz + MQTT TCP :1883)
   [MQTT Broker: broker.hivemq.com]
@@ -48,10 +48,10 @@ Xem hướng dẫn chi tiết từng chân và lưu ý an toàn điện tại **
 
 | Thành phần | Chân ESP32 | Thành phần | Chân ESP32 |
 | :--- | :--- | :--- | :--- |
-| MQ-2 (`AO`) | `GPIO 34` | LED Xanh (`AUTO/SAFE`) | `GPIO 16` |
-| DHT11 (`DATA`) | `GPIO 4` | LED Vàng (`WARN/MANUAL`) | `GPIO 17` |
-| Flame KY-026 (`DO`, bỏ trống `AO`) | `GPIO 35` | LED Đỏ (`ALARM/SOS`) | `GPIO 25` |
-| Relay xử lý (`IN1`, Active-LOW) | `GPIO 26` | Nút Đỏ (`SOS`) | `GPIO 18` |
+| MQ-2 (`AO`) | `GPIO 34` | LED Xanh (`An toàn / Manual`) | `GPIO 16` |
+| DHT11 (`DATA`) | `GPIO 4` | LED Đỏ (`Nghi ngờ / Báo cháy`) | `GPIO 25` |
+| Flame KY-026 (`DO`, bỏ trống `AO`) | `GPIO 35` | Nút Đỏ (`SOS`) | `GPIO 18` |
+| Relay xử lý (`IN1`, Active-LOW) | `GPIO 26` | | |
 | Active Buzzer (`+`, Active-HIGH) | `GPIO 27` | | |
 
 ---

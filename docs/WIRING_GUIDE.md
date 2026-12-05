@@ -26,9 +26,8 @@ Tài liệu này khớp 100% với cấu hình chân trong [`include/config.h`](
 | | **Module Relay 2 kênh** | `VCC` | **`VIN (5V)`** | Nguồn nuôi cuộn hút Relay 5V |
 | | *(Dùng kênh IN1)* | `GND` | **`GND`** | Chung mass |
 | | | `IN1` | **`GPIO 26 (D26)`** | Kích `LOW` = Đóng Relay (hàng trái, thứ 9 từ trên xuống) |
-| **Đèn LED** | **LED Xanh** (An toàn) | Anode (+) qua trở `220–330Ω` | **`GPIO 16 (RX2)`** | Cathode (-) nối `GND` (hàng phải, thứ 6 từ dưới lên) |
-| | **LED Vàng** (Nghi ngờ / Manual) | Anode (+) qua trở `220–330Ω` | **`GPIO 17 (TX2)`** | Cathode (-) nối `GND` (hàng phải, thứ 7 từ dưới lên) |
-| | **LED Đỏ** (Báo cháy / SOS) | Anode (+) qua trở `220–330Ω` | **`GPIO 25 (D25)`** | Cathode (-) nối `GND` (hàng trái, thứ 8 từ trên xuống) |
+| **Đèn LED** | **LED Xanh** (+) qua trở `220–330Ω` | **`GPIO 16 (RX2)`** | Hàng phải, thứ 6 từ dưới lên | Sáng đứng: An toàn • Nháy chậm: Manual |
+| | **LED Đỏ** (+) qua trở `220–330Ω` | **`GPIO 25 (D25)`** | Hàng trái, thứ 8 từ trên xuống | Nháy chậm: Nghi ngờ • Nháy nhanh: Báo cháy/SOS |
 | **Nút nhấn** | **Nút Đỏ** (`SOS`) | 1 chân bất kỳ | **`GPIO 18 (D18)`** | Hàng phải, chân thứ 7 từ trên xuống (`INPUT_PULLUP`) |
 | | *(Nút nhả 4 chân)* | Chân chéo góc còn lại | **`GND`** | Chung mass |
 
@@ -48,8 +47,8 @@ Tài liệu này khớp 100% với cấu hình chân trong [`include/config.h`](
 3. **Cắm Còi & Relay:**
    - **Còi (Active Buzzer):** chân `+` (dài) $\rightarrow$ `D27`, chân `-` (ngắn) $\rightarrow$ dải `-`.
    - **Module Relay 2 kênh:** `VCC` $\rightarrow$ dải `+5V`, `GND` $\rightarrow$ dải `-`, `IN1` $\rightarrow$ `D26`. *(Khi chưa có quạt mini, cứ để trống 3 cổng vít `NO/COM/NC`; lúc báo cháy/bật tay, Relay vẫn đóng tiếng "tách" và sáng đèn báo kênh 1 rất trực quan).*
-4. **Cắm 3 Đèn LED (5mm):**
-   - Với mỗi đèn (Xanh, Vàng, Đỏ): chân ngắn (âm `-`) cắm vào dải `-`; chân dài (dương `+`) nối qua **1 điện trở 220Ω–330Ω** rồi nối vào `RX2` (Xanh), `TX2` (Vàng), `D25` (Đỏ).
+4. **Cắm 2 Đèn LED (5mm):**
+   - Với 2 đèn (Xanh và Đỏ): chân ngắn (âm `-`) cắm vào dải `-`; chân dài (dương `+`) nối qua **1 điện trở 220Ω–330Ω** rồi nối vào `RX2` (Xanh) và `D25` (Đỏ).
 5. **Cắm Nút nhấn Đỏ (`SOS`):**
    - Cắm nút 4 chân bắc qua rãnh giữa breadboard (hoặc chọn **2 chân chéo góc nhau**).
    - Một chân nối vào `D18`, chân chéo góc còn lại nối vào dải `-` (`GND`). Không cần điện trở ngoài.

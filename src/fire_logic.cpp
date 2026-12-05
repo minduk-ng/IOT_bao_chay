@@ -176,8 +176,8 @@ void FireController::recomputeOutputs() {
   }
 
   state_.ledGreen = false;
-  state_.ledYellowSlowBlink = false;
-  state_.ledYellowSolid = false;
+  state_.ledGreenSlowBlink = false;
+  state_.ledRedSlowBlink = false;
   state_.ledRedFastBlink = false;
 
   if (state_.mode == MODE_SOS) {
@@ -190,7 +190,7 @@ void FireController::recomputeOutputs() {
   if (state_.mode == MODE_MANUAL) {
     state_.fanOn = manualFan_;
     state_.buzzerOn = manualBuzzer_;
-    state_.ledYellowSolid = true;
+    state_.ledGreenSlowBlink = true;
     state_.ledRedFastBlink = state_.hazardPresent;
     return;
   }
@@ -205,7 +205,7 @@ void FireController::recomputeOutputs() {
     case LEVEL_WARNING:
       state_.fanOn = true;
       state_.buzzerOn = false;
-      state_.ledYellowSlowBlink = true;
+      state_.ledRedSlowBlink = true;
       break;
     case LEVEL_SAFE:
     default:

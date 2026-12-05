@@ -27,8 +27,8 @@ struct SystemState {
   bool fanOn;
   bool buzzerOn;
   bool ledGreen;
-  bool ledYellowSlowBlink;
-  bool ledYellowSolid;
+  bool ledGreenSlowBlink;
+  bool ledRedSlowBlink;
   bool ledRedFastBlink;
   bool hazardPresent;
   const char* reason;
