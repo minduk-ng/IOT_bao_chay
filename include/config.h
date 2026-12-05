@@ -14,7 +14,7 @@
 #define FLAME_ACTIVE    LOW
 
 // Cơ cấu chấp hành
-#define RELAY_FAN_PIN   26    // Kênh Relay điều khiển Quạt mini 5V (Active-LOW)
+#define RELAY_FAN_PIN   26    // Kênh Relay mô phỏng thiết bị hút khói / dập lửa (Active-LOW)
 #define RELAY_ON        LOW
 #define RELAY_OFF       HIGH
 
@@ -28,10 +28,8 @@
 #define LED_RED_PIN     25    // Đỏ: Báo cháy / SOS (nháy nhanh)
 #define LED_ONBOARD_PIN 2     // LED xanh có sẵn trên bo ESP32 (phản chiếu trạng thái Wi-Fi/Alarm)
 
-// 3 Nút nhấn nhả 4 chân (dùng INPUT_PULLUP nội bộ, nối 2 chân chéo góc về GND)
+// Nút nhấn nhả 4 chân (dùng INPUT_PULLUP nội bộ, nối 2 chân chéo góc về GND)
 #define BTN_RED_SOS_PIN     18  // Nút Đỏ: Bật/tắt Báo cháy khẩn cấp (SOS)
-#define BTN_WHITE_MUTE_PIN  19  // Nút Trắng: Tắt còi khẩn cấp (MUTE)
-#define BTN_GREEN_FAN_PIN   21  // Nút Xanh: Bấm ngắn bật/tắt quạt (Manual); giữ 2s về Auto
 
 // ============================================================================
 // NGƯỠNG CẢNH BÁO & THỜI GIAN (Non-blocking millis)
@@ -44,7 +42,6 @@
 #define SENSOR_EVAL_INTERVAL_MS 1000UL // Đọc DHT11 + Flame + đánh giá mỗi 1s
 #define TELEMETRY_INTERVAL_MS   2000UL // Gửi dữ liệu MQTT định kỳ mỗi 2s
 #define BTN_DEBOUNCE_MS         50UL   // Chống rung nút nhấn
-#define BTN_LONG_PRESS_MS       2000UL // Giữ nút Xanh 2 giây để quay về AUTO
 #define MQTT_RECONNECT_MS       5000UL // Chu kỳ thử kết nối lại MQTT khi mất mạng
 
 // ============================================================================

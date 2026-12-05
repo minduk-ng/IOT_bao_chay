@@ -1,7 +1,7 @@
 # Hệ thống Báo cháy & Cảnh báo Rò rỉ Khí gas Thông minh (IoT — ESP32 + ReactJS)
 
 Đồ án cuối kỳ môn **Internet of Things (IoT)** — Đại học Thăng Long.  
-Hệ thống giám sát cháy nổ đa cảm biến (**Khói/Gas – Nhiệt độ – Ngọn lửa**) theo kiến trúc **Sensor to Cloud**, kết hợp điều khiển tại chỗ bằng **3 nút bấm vật lý** và **Web Dashboard ReactJS** theo thời gian thực qua giao thức **MQTT**.
+Hệ thống giám sát cháy nổ đa cảm biến (**Khói/Gas – Nhiệt độ – Ngọn lửa**) theo kiến trúc **Sensor to Cloud**, kết hợp **nút nhấn Đỏ báo khẩn cấp (`SOS`)** tại chỗ và **Web Dashboard ReactJS** theo thời gian thực qua giao thức **MQTT**.
 
 ---
 
@@ -14,10 +14,9 @@ Hệ thống giám sát cháy nổ đa cảm biến (**Khói/Gas – Nhiệt đ�
 * **Chế độ `AUTO` phân tầng 2 mức độ:**
   * **Mức 1 (`NGHI NGỜ`):** Khí gas nhẹ hoặc chỉ nhiệt độ tăng $\rightarrow$ Tự động bật **Quạt hút thông gió** sớm + **LED Vàng** nháy chậm + cảnh báo trên Web.
   * **Mức 2 (`BÁO CHÁY`):** Phát hiện ngọn lửa, hoặc nồng độ gas/khói vượt ngưỡng cao, hoặc từ 2 cảm biến cùng vượt ngưỡng $\rightarrow$ **Còi hú + LED Đỏ nháy nhanh + Quạt chạy** + cảnh báo nổi bật trên Web.
-* **3 Nút nhấn vật lý tại chỗ (không cần mở điện thoại khi khẩn cấp):**
+* **Nút nhấn khẩn cấp tại chỗ & Điều khiển qua Web:**
   * **Nút Đỏ (`SOS`):** Bật/tắt chế độ **Báo cháy khẩn cấp** ngay lập tức dù ở bất kỳ trạng thái nào.
-  * **Nút Trắng (`MUTE`):** Tắt Còi ngay để giảm tiếng ồn trong khi xử lý, **vẫn giữ Quạt và Đèn Đỏ hoạt động** đến khi hết nguy hiểm.
-  * **Nút Xanh (`FAN`):** Bấm ngắn để bật/tắt Quạt thủ công (tự động chuyển sang `MANUAL`); **bấm giữ 2 giây** để quay lại `AUTO`.
+  * **Chế độ `MANUAL` & `MUTE` trên Web Dashboard:** Tắt còi khẩn cấp (vẫn giữ Relay và Đèn hoạt động) hoặc chuyển sang `MANUAL` để chủ động bật/tắt Relay xử lý và Còi từ xa.
 * **Web Dashboard ReactJS (Responsive: Laptop & Điện thoại):**
   * Giao diện 1 màn hình Command Center tối ưu cho cả màn chiếu bảo vệ và điện thoại.
   * Biểu đồ thời gian thực (Gas & Nhiệt độ), chuyển đổi `Auto ↔ Manual`, điều khiển Quạt/Còi từ xa, nút `Mute`, âm thanh cảnh báo trình duyệt (Web Audio) và lưu nhật ký sự cố trong `localStorage`.
@@ -28,10 +27,10 @@ Hệ thống giám sát cháy nổ đa cảm biến (**Khói/Gas – Nhiệt đ�
 ## 2. Kiến trúc hệ thống
 
 ```text
-[MQ-2 + DHT11 + KY-026] + [3 Nút: Đỏ SOS / Trắng MUTE / Xanh FAN]
+[MQ-2 + DHT11 + KY-026 (4 chân)] + [Nút Đỏ SOS]
                │
                ▼
-       [ESP32 DevKit V1] ──► [Còi Buzzer, Quạt 5V qua Relay, 3 LED]
+       [ESP32 DevKit V1] ──► [Còi Buzzer, Relay 5V, 3 LED]
                │
                ▼ (Wi-Fi 2.4GHz + MQTT TCP :1883)
   [MQTT Broker: broker.hivemq.com]
@@ -51,10 +50,9 @@ Xem hướng dẫn chi tiết từng chân và lưu ý an toàn điện tại **
 | :--- | :--- | :--- | :--- |
 | MQ-2 (`AO`) | `GPIO 34` | LED Xanh (`AUTO/SAFE`) | `GPIO 16` |
 | DHT11 (`DATA`) | `GPIO 4` | LED Vàng (`WARN/MANUAL`) | `GPIO 17` |
-| Flame KY-026 (`DO`) | `GPIO 35` | LED Đỏ (`ALARM/SOS`) | `GPIO 25` |
-| Relay Quạt (`IN1`, Active-LOW) | `GPIO 26` | Nút Đỏ (`SOS`) | `GPIO 18` |
-| Active Buzzer (`+`, Active-HIGH) | `GPIO 27` | Nút Trắng (`MUTE`) | `GPIO 19` |
-| | | Nút Xanh (`FAN / giữ 2s AUTO`) | `GPIO 21` |
+| Flame KY-026 (`DO`, bỏ trống `AO`) | `GPIO 35` | LED Đỏ (`ALARM/SOS`) | `GPIO 25` |
+| Relay xử lý (`IN1`, Active-LOW) | `GPIO 26` | Nút Đỏ (`SOS`) | `GPIO 18` |
+| Active Buzzer (`+`, Active-HIGH) | `GPIO 27` | | |
 
 ---
 

@@ -53,29 +53,18 @@ bool prevBuzzer = false;
 const char* prevReason = "NONE";
 
 // ============================================================================
-// BỘ THEO DÕI 3 NÚT NHẤN (Chống rung Debounce + Nhấn giữ 2s)
+// BỘ THEO DÕI NÚT NHẤN ĐỎ SOS (Chống rung Debounce)
 // ============================================================================
 struct ButtonTracker {
   uint8_t pin;
-  bool supportsLongPress;
   bool lastRaw;
   bool stableState;
   unsigned long lastBounceMs;
-  unsigned long pressStartMs;
-  bool longHandled;
 };
 
-ButtonTracker btnRed   = {BTN_RED_SOS_PIN,    false, HIGH, HIGH, 0, 0, false};
-ButtonTracker btnWhite = {BTN_WHITE_MUTE_PIN, false, HIGH, HIGH, 0, 0, false};
-ButtonTracker btnGreen = {BTN_GREEN_FAN_PIN,  true,  HIGH, HIGH, 0, 0, false};
+ButtonTracker btnRed = {BTN_RED_SOS_PIN, HIGH, HIGH, 0};
 
-enum ButtonEvent {
-  BTN_NONE = 0,
-  BTN_SHORT_PRESS,
-  BTN_LONG_PRESS
-};
-
-ButtonEvent pollButton(ButtonTracker& btn, unsigned long now) {
+bool pollButtonPressed(ButtonTracker& btn, unsigned long now) {
   bool raw = digitalRead(btn.pin);
   if (raw != btn.lastRaw) {
     btn.lastBounceMs = now;
@@ -84,24 +73,11 @@ ButtonEvent pollButton(ButtonTracker& btn, unsigned long now) {
 
   if ((now - btn.lastBounceMs) >= BTN_DEBOUNCE_MS && raw != btn.stableState) {
     btn.stableState = raw;
-    if (btn.stableState == LOW) {
-      btn.pressStartMs = now;
-      btn.longHandled = false;
-    } else {
-      if (!btn.longHandled) {
-        return BTN_SHORT_PRESS;
-      }
+    if (btn.stableState == HIGH) {
+      return true;
     }
   }
-
-  if (btn.supportsLongPress && btn.stableState == LOW && !btn.longHandled) {
-    if ((now - btn.pressStartMs) >= BTN_LONG_PRESS_MS) {
-      btn.longHandled = true;
-      return BTN_LONG_PRESS;
-    }
-  }
-
-  return BTN_NONE;
+  return false;
 }
 
 // ============================================================================
@@ -336,8 +312,6 @@ void setup() {
   // Cấu hình chân Input
   pinMode(FLAME_DO_PIN, INPUT);
   pinMode(BTN_RED_SOS_PIN, INPUT_PULLUP);
-  pinMode(BTN_WHITE_MUTE_PIN, INPUT_PULLUP);
-  pinMode(BTN_GREEN_FAN_PIN, INPUT_PULLUP);
 
   analogReadResolution(12);
   dht.begin();
@@ -385,32 +359,13 @@ void loop() {
   ensureMqttConnected(now);
   mqttClient.loop();
 
-  // 2. Xử lý 3 nút nhấn vật lý
+  // 2. Xử lý nút nhấn Đỏ báo cháy khẩn cấp (SOS)
   bool immediatePublish = false;
 
-  if (pollButton(btnRed, now) == BTN_SHORT_PRESS) {
+  if (pollButtonPressed(btnRed, now)) {
     Serial.println("[NÚT ĐỎ] Nhấn SOS khẩn cấp!");
     controller.onRedSosPressed();
     immediatePublish = true;
-  }
-
-  if (pollButton(btnWhite, now) == BTN_SHORT_PRESS) {
-    Serial.println("[NÚT TRẮNG] Nhấn Mute tắt còi!");
-    controller.onWhiteMutePressed();
-    immediatePublish = true;
-  }
-
-  ButtonEvent greenEvt = pollButton(btnGreen, now);
-  if (greenEvt == BTN_SHORT_PRESS) {
-    Serial.println("[NÚT XANH] Nhấn ngắn: Bật/Tắt Quạt thủ công!");
-    controller.onGreenFanShortPress();
-    immediatePublish = true;
-  } else if (greenEvt == BTN_LONG_PRESS) {
-    if (controller.state().mode == MODE_MANUAL) {
-      Serial.println("[NÚT XANH] Giữ 2s: Quay về chế độ AUTO!");
-      controller.onGreenFanLongPress();
-      immediatePublish = true;
-    }
   }
 
   // 3. Lấy mẫu MQ-2 nhanh (mỗi 300ms) đưa vào bộ lọc trung bình trượt

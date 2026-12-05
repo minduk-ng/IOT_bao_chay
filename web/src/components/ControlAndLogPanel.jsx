@@ -56,7 +56,7 @@ export function ControlAndLogPanel({
             }`}
           >
             <div>
-              <div className="text-xs opacity-80">Quạt hút khói</div>
+              <div className="text-xs opacity-80">Relay xử lý (Quạt/Bơm)</div>
               <div className="text-sm font-bold mt-0.5">{fanOn ? 'ĐANG BẬT' : 'ĐANG TẮT'}</div>
             </div>
             <Fan className={`w-6 h-6 shrink-0 ${fanOn ? 'text-emerald-400 animate-spin' : 'text-slate-500'}`} />
@@ -83,7 +83,7 @@ export function ControlAndLogPanel({
 
         {!isManual && mode !== 'SOS' && telemetry && (
           <p className="mt-2.5 text-[11px] text-slate-400">
-            Đang ở chế độ Tự động. Chuyển sang <strong className="text-sky-300">Manual</strong> (hoặc bấm nút Xanh trên mạch) để bật/tắt thủ công.
+            Đang ở chế độ Tự động. Chuyển sang <strong className="text-sky-300">Manual</strong> ở thanh trên để bật/tắt Relay và Còi thủ công.
           </p>
         )}
       </div>
