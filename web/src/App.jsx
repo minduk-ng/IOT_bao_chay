@@ -22,7 +22,7 @@ function App() {
   const brokerReady = connectionStatus === 'connected';
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen bg-[#f3f4f6] text-slate-900">
       <main className="max-w-7xl mx-auto p-3 sm:p-5 space-y-3 sm:space-y-4">
         <StatusBanner
           connectionStatus={connectionStatus}
@@ -51,8 +51,8 @@ function App() {
           </div>
         </div>
 
-        <footer className="text-center text-[11px] text-slate-500 pt-1">
-          MQTT Topic: <code className="text-slate-400">{TOPICS.telemetry}</code> • ĐH Thăng Long — Đồ án IoT
+        <footer className="text-center font-mono-num text-[11px] text-slate-500 pt-1 break-all">
+          Topic: {TOPICS.telemetry} • ĐH Thăng Long — Đồ án IoT
         </footer>
       </main>
     </div>

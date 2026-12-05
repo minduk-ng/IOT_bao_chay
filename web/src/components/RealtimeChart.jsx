@@ -3,6 +3,7 @@ import {
   Legend,
   Line,
   LineChart,
+  ReferenceArea,
   ReferenceLine,
   ResponsiveContainer,
   Tooltip,
@@ -13,58 +14,61 @@ import { THRESHOLDS } from '../config/mqttConfig';
 
 export function RealtimeChart({ chartData }) {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 flex flex-col">
+    <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-xs flex flex-col h-full">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <h2 className="text-sm sm:text-base font-semibold text-slate-100">Biểu đồ Thời gian thực</h2>
-          <p className="text-xs text-slate-400">Theo dõi biến thiên Khí Gas/Khói (MQ-2) và Nhiệt độ (°C)</p>
+          <h2 className="text-sm sm:text-base font-bold text-slate-900">Biểu đồ Thời gian thực</h2>
+          <p className="text-xs text-slate-500">Khí Gas / Khói (MQ-2) và Nhiệt độ (°C)</p>
         </div>
-        <span className="text-[11px] text-slate-400 bg-slate-800/80 px-2.5 py-1 rounded-full">
-          {chartData.length}/40 mẫu gần nhất
+        <span className="font-mono-num text-[11px] font-medium text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
+          {chartData.length}/40 mẫu
         </span>
       </div>
 
       <div className="h-56 sm:h-64 w-full min-w-0">
         {chartData.length === 0 ? (
-          <div className="h-full flex items-center justify-center rounded-xl border border-dashed border-slate-800 text-xs sm:text-sm text-slate-500">
-            Biểu đồ sẽ tự động vẽ khi nhận dữ liệu từ ESP32...
+          <div className="h-full flex items-center justify-center rounded border border-dashed border-slate-300 bg-slate-50 text-xs text-slate-500">
+            Chờ dữ liệu cảm biến để vẽ biểu đồ...
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={chartData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-              <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 11 }} minTickGap={20} />
-              <YAxis yAxisId="gas" domain={[0, 4095]} tick={{ fill: '#fbbf24', fontSize: 11 }} />
-              <YAxis yAxisId="temp" orientation="right" domain={[0, 80]} tick={{ fill: '#38bdf8', fontSize: 11 }} />
+            <LineChart data={chartData} margin={{ top: 10, right: 8, left: -12, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+              <ReferenceArea yAxisId="gas" y1={THRESHOLDS.gasWarn} y2={THRESHOLDS.gasAlarm} fill="#fef3c7" fillOpacity={0.55} />
+              <ReferenceArea yAxisId="gas" y1={THRESHOLDS.gasAlarm} y2={4095} fill="#fee2e2" fillOpacity={0.55} />
+              <XAxis dataKey="time" tick={{ fill: '#6b7280', fontSize: 11 }} minTickGap={22} />
+              <YAxis yAxisId="gas" domain={[0, 4095]} tick={{ fill: '#b45309', fontSize: 11 }} />
+              <YAxis yAxisId="temp" orientation="right" domain={[0, 80]} tick={{ fill: '#0369a1', fontSize: 11 }} />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: '#0f172a',
-                  borderColor: '#334155',
-                  borderRadius: '0.75rem',
+                  backgroundColor: '#ffffff',
+                  borderColor: '#cbd5e1',
+                  borderRadius: '0.5rem',
                   fontSize: '12px',
+                  color: '#111827',
                 }}
               />
               <Legend wrapperStyle={{ fontSize: '12px' }} />
               <ReferenceLine
                 yAxisId="gas"
                 y={THRESHOLDS.gasWarn}
-                stroke="#f59e0b"
+                stroke="#d97706"
                 strokeDasharray="4 4"
-                label={{ value: 'Nghi ngờ', fill: '#f59e0b', fontSize: 10, position: 'insideTopLeft' }}
+                label={{ value: `Ngưỡng 1 (${THRESHOLDS.gasWarn})`, fill: '#b45309', fontSize: 10, position: 'insideTopRight' }}
               />
               <ReferenceLine
                 yAxisId="gas"
                 y={THRESHOLDS.gasAlarm}
-                stroke="#ef4444"
+                stroke="#dc2626"
                 strokeDasharray="4 4"
-                label={{ value: 'Báo cháy', fill: '#ef4444', fontSize: 10, position: 'insideTopLeft' }}
+                label={{ value: `Ngưỡng 2 (${THRESHOLDS.gasAlarm})`, fill: '#b91c1c', fontSize: 10, position: 'insideTopRight' }}
               />
               <Line
                 yAxisId="gas"
                 type="monotone"
                 dataKey="mq2"
                 name="Gas / Khói (MQ-2)"
-                stroke="#fbbf24"
+                stroke="#d97706"
                 strokeWidth={2}
                 dot={false}
                 isAnimationActive={false}
@@ -74,7 +78,7 @@ export function RealtimeChart({ chartData }) {
                 type="monotone"
                 dataKey="temp"
                 name="Nhiệt độ (°C)"
-                stroke="#38bdf8"
+                stroke="#0284c7"
                 strokeWidth={2}
                 dot={false}
                 connectNulls
